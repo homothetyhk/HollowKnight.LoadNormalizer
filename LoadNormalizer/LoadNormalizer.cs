@@ -38,7 +38,7 @@ namespace LoadNormalizer
                 byte[] hash = sha1.ComputeHash(settings);
                 code = BitConverter.ToString(hash).Substring(0, 5).Replace("-", "");
             }
-            return $"2.1.5+{code}";
+            return $"2.2.0+{code}";
         }
 
         void IGlobalSettings<GlobalSettings>.OnLoadGlobal(GlobalSettings s)
