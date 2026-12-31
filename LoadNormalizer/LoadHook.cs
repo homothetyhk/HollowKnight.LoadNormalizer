@@ -50,6 +50,14 @@ internal static class LoadHook
             yield break;
         }
 
+        if (LoadNormalizer.GS.SpeedupOnlyMode)
+        {
+            self.IsFetchAllowed = true;
+            yield return orig(self);
+            activationBlockedTimes.Remove(self);
+            yield break;
+        }
+
         self.IsFetchAllowed = true;
         IEnumerator enumerator = orig(self);
         SceneLoad.FinishDelegate del = ReflectionHelper.GetField<SceneLoad, SceneLoad.FinishDelegate>(self, nameof(SceneLoad.Finish));

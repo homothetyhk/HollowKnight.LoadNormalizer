@@ -4,7 +4,7 @@ using System.Text;
 
 namespace LoadNormalizer;
 
-public class GlobalSettings
+public record GlobalSettings
 {
     public static ReadOnlyCollection<string> Keys = new(
     [
@@ -49,6 +49,7 @@ public class GlobalSettings
     public float Interphase { get; init; }
     public HashSet<string> IgnoreLoadsInto { get; init; } = [];
     public HashSet<string> IgnoreLoadsFrom { get; init; } = [];
+    public bool SpeedupOnlyMode { get; init; }
 
     public float GetThreshold(int phase) => phase switch
     {
